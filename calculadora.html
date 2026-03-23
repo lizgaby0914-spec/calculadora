@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora</title>
+<style>
+cuerpo {
+familia de fuentes: Arial;
+pantalla: flexible;
+justificar-contenido: centro;
+alinear-elementos: centro;
+altura: 100vh;
+fondo: #f2f2f2;
+}
+.calculadora {
+fondo: #222;
+relleno: 20px;
+radio de borde: 10px;
+}
+#pantalla {
+ancho: 100%;
+altura: 50px;
+margen inferior: 10px;
+tamaño de fuente: 20px;
+alineación de texto: derecha;
+relleno: 10px;
+}
+botón {
+ancho: 60px;
+altura: 60px;
+margen: 5px;
+tamaño de fuente: 18px;
+borde: ninguno;
+radio de borde: 5px;
+cursor: puntero;
+}
+.operador {
+fondo: naranja;
+color: blanco;
+}
+.igual {
+fondo: verde;
+color: blanco;
+}
+.limpiar {
+fondo: rojo;
+color: blanco;
+}
+</style>
+</head>
+<cuerpo>
+
+<div class="calculadora">
+<input type="text" id="pantalla" disabled>
+
+<div>
+<button onclick="agregar('7')">7</button>
+<button onclick="agregar('8')">8</button>
+<button onclick="agregar('9')">9</button>
+<button class="operador" onclick="agregar('/')">÷</button>
+</div>
+
+<div>
+<button onclick="agregar('4')">4</button>
+<button onclick="agregar('5')">5</button>
+<button onclick="agregar('6')">6</button>
+<button class="operador" onclick="agregar('*')">×</button>
+</div>
+
+<div>
+<button onclick="agregar('1')">1</button>
+<button onclick="agregar('2')">2</button>
+<button onclick="agregar('3')">3</button>
+<button class="operador" onclick="agregar('-')">−</button>
+</div>
+
+<div>
+<button onclick="agregar('0')">0</button>
+<button onclick="agregar('.')">.</button>
+<button class="igual" onclick="calcular()">=</button>
+<button class="operador" onclick="agregar('+')">+</button>
+</div>
+
+<div>
+<botón clase="limpiar" onclick="limpiar()">C</botón>
+</div>
+</div>
+
+<script>
+función agregar(valor) {
+document.getElementById("pantalla").value += valor;
+}
+
+función calcular() {
+intentar {
+document.getElementById("pantalla").value = eval(document.getElementById("pantalla").value);
+} atrapar {
+alert("Error en la operación");
+}
+}
+
+función limpiar() {
+document.getElementById("pantalla").value = "";
+}
+</script>
+
+</body>
+</html>
